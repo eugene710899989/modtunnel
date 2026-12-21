@@ -1,0 +1,23 @@
+{
+  "name": "@modtunnel/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "modtunnel": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts connect --token demo-token --gateway ws://127.0.0.1:8788/ws --tunnel tun_demo_otter --local-port 3000 --local-host 127.0.0.1",
+    "gateway": "tsx src/gateway.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

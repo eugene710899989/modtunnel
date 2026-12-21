@@ -1,0 +1,33 @@
+{
+  "name": "modtunnel",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n edge,web -c cyan,green \"npm run dev:edge\" \"npm run dev:web\"",
+    "dev:web": "npm run dev -w @modtunnel/web",
+    "dev:edge": "npm run dev -w @modtunnel/edge",
+    "build": "npm run build -w @modtunnel/web",
+    "typecheck": "npm run typecheck -w @modtunnel/web && npm run typecheck -w @modtunnel/edge",
+    "db:migrate": "npm run db:migrate -w @modtunnel/edge",
+    "db:seed": "npm run db:seed -w @modtunnel/edge",
+    "db:reset": "npm run db:reset -w @modtunnel/edge",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "reclaim": "node scripts/reclaim.mjs",
+    "agent:dev": "npm run dev -w @modtunnel/agent",
+    "db:migrate:remote": "npm run db:migrate:remote -w @modtunnel/edge",
+    "db:seed:remote": "npm run db:seed:remote -w @modtunnel/edge",
+    "deploy:edge": "npm run deploy -w @modtunnel/edge",
+    "db:bootstrap:remote": "npm run db:bootstrap:remote -w @modtunnel/edge"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

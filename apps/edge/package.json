@@ -1,0 +1,25 @@
+{
+  "name": "@modtunnel/edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787 --persist-to .wrangler/state",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply modtunnel-db --local --persist-to .wrangler/state",
+    "db:seed": "wrangler d1 execute modtunnel-db --local --persist-to .wrangler/state --file seed.sql",
+    "db:reset": "node -e \"require('node:fs').rmSync('.wrangler/state/v3/d1', { recursive: true, force: true })\" && npm run db:migrate && npm run db:seed",
+    "db:migrate:remote": "wrangler d1 migrations apply modtunnel-db --remote",
+    "db:seed:remote": "wrangler d1 execute modtunnel-db --remote --file seed.sql",
+    "typecheck": "tsc --noEmit",
+    "db:bootstrap:remote": "wrangler d1 execute modtunnel-db --remote --file bootstrap.sql"
+  },
+  "dependencies": {
+    "@modtunnel/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.102.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "modtunnel-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "modtunnel-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ROOT_DOMAIN": "moddev.net",
+    "TUNNEL_DOMAIN": "tunnel.moddev.net",
+    "RELAY_URL": "wss://relay.moddev.net/ws",
+    "CUSTOM_DOMAIN_TARGET": "customers.tunnel.moddev.net",
+    "WEB_ORIGIN": "*",
+    "DEMO_MODE": "true",
+    "EDGE_INGRESS_ORIGIN": "http://127.0.0.1:8788",
+    "CLOUDFLARE_ZONE_ID": ""
+  }
+}
